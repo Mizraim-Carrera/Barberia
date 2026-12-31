@@ -4219,7 +4219,10 @@ async function deleteAppointmentAdmin(folio) {
           closeModal("admin-login-modal");
           openModal("admin-panel-modal");
         } catch (err) {
-          errEl.textContent = "Correo o contraseña incorrectos.";
+          console.error("Error de login:", err.code, err.message);
+errEl.textContent = err.code === "auth/invalid-credential"
+  ? "Correo o contraseña incorrectos."
+  : `Error de Firebase: ${err.code || err.message}`;
           errEl.style.display = "block";
         } finally {
           submitBtn.disabled = false;
